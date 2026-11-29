@@ -59,10 +59,12 @@ Content-Type: application/json
 | `limit` | 整数 | 否 | 1–20，默认 5；不接受数字字符串或布尔值 |
 | `exclude_bvids` | 字符串数组 | 否 | 最多 500 条，默认 `[]`；每项为 `BV` 加 10 位英文字母或数字 |
 | `max_duration_seconds` | 整数或 `null` | 否 | 整数 1–86400 秒；省略或 `null` 不限时长，提供时排除时长未知的条目 |
+| `wiki_detail` | 字符串 | 否 | `"short"`（默认，梗Wiki短摘要）或 `"full"`（去除网页标记的词条正文，最多 1000 字）；只影响 `wiki`，不影响 `items` |
+| `mode` | 字符串 | 否 | `"auto"`（默认，自动区分顺嘴抛梗与明确问含义/找片）、`"banter"`（接梗模式，跳过日常高频词）或 `"explain"`（科普查证模式，放开全部词条） |
 
 [主题请求 JSON Schema](request.schema.json) 保留为主题检索模型，禁止额外字段。`ip`、`client_ip`、ID、Token、模型参数均不属于业务 JSON；来源 IP 由服务端取得。
 
-主题成功响应包含 `query`、`items`、`total` 和 `corpus_version`。`total` 是排除与时长过滤后全部匹配条目数，`items` 最多 `limit` 条；无匹配为 `items:[]`，不编造视频。
+主题成功响应包含 `query`、`items`、`total` 和 `corpus_version`，并在命中时按需附加以下可选字段：`memes`（本地梗库结构化命中，含 `term`、`gloss`、`origin`、`call_response`、`usage`、`matched_by`、`bvid` 等，支持全拼音同音与近似音纠错）、`wiki`（公开梗维基 `cnmeme.wiki` 命中，含 `title`、`summary`、`url`、`matched_by` 与来源视频号；超时或无词条时自动省略，不影响 `items` 返回）以及 `reply_mode`（`"banter"` 或 `"explain"`）。`total` 是排除与时长过滤后全部匹配条目数，`items` 最多 `limit` 条；无匹配为 `items:[]`，不编造视频。
 
 配置可用富源时，主题检索保留轻量概述，增加完整可用 `keywords`；`segments` 为 `[]`，不把全部时间段塞进候选列表。`details` 标记 `view:"compact"`、`complete:false` 和 `returned_segment_count:0`，同时给出源中的总段数。要读时间段，用已知 BV 再调用精确接口。未配置富源时保持旧版基础字段兼容，新增字段可省略。
 

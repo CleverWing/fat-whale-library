@@ -33,9 +33,11 @@ overlay 仍使用 `mcp-dafeiyu` 条目 ID；从旧手填 ID 版升级时，应�
 
 | 工具 | 用途 |
 | --- | --- |
-| `mcp__dafeiyu__dafeiyu_find_videos` | 按主题找 BV、同源概述与可用完整关键词，保持轻量，不返回时间段；可排除已看 BV |
-| `mcp__dafeiyu__dafeiyu_get_video` | 已知 BV 时精确取该视频；配置可用富源后默认返回全文概述、关键词和真实时间段 |
+| `mcp__dafeiyu__dafeiyu_find_videos` | 按主题找 BV、同源概述与可用完整关键词，同时联动本地近期热梗词典与公开梗维基（支持口语抽梗、同音纠错、`mode=auto/banter/explain` 及 `wiki_detail=short/full`）；可排除已看 BV |
+| `mcp__dafeiyu__dafeiyu_get_video` | 已知 BV 时精确取该视频；配置可用富源后默认返回全文概述、关键词和真实时间段，支持长资料分页续读 |
 | `dafeiyu_usage` | 无参数，只读查看本安装访问频率和提醒，返回统计与 ID 尾 8 位 |
+
+服务端 2026-11-29 已升级「接梗模式（banter）与科普找片模式（explain）」双轨能力及公开梗维基持久化缓存，已安装 v0.3.1 插件的用户**无需修改插件代码或重装**，重启/重连 MCP 后即可自动发现新参数与接梗引导。
 
 例如可以问“我的知识库访问频率怎么样，有没有提醒？”。用量工具不领取新 ID、不占知识查询额度，不把完整 ID、安装 key、原始 IP 或其他账号资料返回模型。HTTP 成功数不等于视频命中或 MCP 工具成功；多来源提示也不是滥用判定。
 

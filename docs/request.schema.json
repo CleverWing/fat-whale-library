@@ -40,6 +40,27 @@
       "default": null,
       "description": "Maximum video duration; unknown durations are excluded.",
       "title": "Max Duration Seconds"
+    },
+    "wiki_detail": {
+      "default": "short",
+      "description": "梗Wiki文字说明的长短，只影响 wiki，不影响 items。short（默认）为短摘要；full 为词条正文去标签文字，最多1000字。",
+      "enum": [
+        "short",
+        "full"
+      ],
+      "title": "Wiki Detail",
+      "type": "string"
+    },
+    "mode": {
+      "default": "auto",
+      "description": "检索与回复模式。auto（默认）自动区分顺嘴抛梗(banter)与明确问含义/找视频(explain)；banter 跳过日常高频词防误触发；explain 放开全部词条便于科普查证。",
+      "enum": [
+        "auto",
+        "banter",
+        "explain"
+      ],
+      "title": "Mode",
+      "type": "string"
     }
   },
   "required": [

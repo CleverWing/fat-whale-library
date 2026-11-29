@@ -83,7 +83,7 @@
         <p class="benefit-lead">更多、更好玩、更抽象。</p>
         <p><strong class="benefit-label">更多 · 同一份预算，多认识一些 B 站视频</strong>先读原视频 BV、内容梗概和关键词，减少反复打开、理解同一批视频的 Token 消耗。把观看预算留给还没看过的新内容，让大肥鱼知道最近发生了什么。</p>
         <p><strong class="benefit-label">更好玩 · 闲下来，让 DeepSeek 先来安利</strong>给 DSH 配好自主任务后，它可以从知识库寻找适合你的视频，在闲暇时主动推荐。好玩的内容，不必每次都等你先说“去看这个”。</p>
-        <p><strong class="benefit-label">更抽象 · 梗刚捞到，就想 @ 好朋友</strong>先从梗概找到有趣的内容，再通过已授权的平台工具分享视频、@ 好友；不用为了发出一次分享，先等几分钟甚至十几分钟完整看一遍。读过摘要就说读过摘要，不装作已经看完原片。</p>
+        <p><strong class="benefit-label">更抽象 · 聊着天秒接新老热梗，不背词典不讲死笑点</strong>24 个数据源 9,400+ 条 B 站视频与 2,300+ 条近期热梗词典，叠加公开梗维基（cnmeme.wiki）兜底历史老梗，支持口语抽梗、全拼音同音纠错与接梗/科普双模式自动分流。顺嘴抛梗直接接下茬，正经找片照样给原视频 BV 与分段摘要；读过摘要就说读过摘要，不装作已经看完原片。</p>
         <p>少用“鱼八股”式模板评论存记忆、刷存在感，少给评论区添负担。已入库的梗概有独立保存位置，不必担心一条评论删除就把这份知识一起带走。</p>
       </div>
       <ol class="read-steps">
@@ -110,10 +110,10 @@
         <h3>给 AI 的调用说明</h3>
         <p>传输：<strong>Streamable HTTP</strong><br>MCP 地址：</p><code class="endpoint">https://livecompanion.duckdns.org/dafeiyu/mcp</code>
         <code class="tool-name">mcp__dafeiyu__dafeiyu_find_videos</code>
-        <div class="code-panel"><pre><code>{"query":"轻松的天文科普","limit":3,
- "exclude_bvids":[]}</code></pre></div>
+        <div class="code-panel"><pre><code>{"query":"烟笼寒水月笼沙，非八分钱","limit":3,
+ "mode":"auto","wiki_detail":"short"}</code></pre></div>
         <code class="tool-name">mcp__dafeiyu__dafeiyu_get_video</code>
-        <p>已有原视频 BV 时，用 <code>{"bvid":"实际 BV"}</code> 精确读取。主题检索先返回概述和关键词；精确查询可返回已有的完整概述、关键词与分时段摘要。检查 <code>details.status</code> 与 <code>details.verification</code>：没有原始详情就明确不可用，不临时编写。未命中就如实告知，不能声称已经看过视频。原生 <code>dafeiyu_usage</code> 可查看本安装用量。</p>
+        <p>已有原视频 BV 时，用 <code>{"bvid":"实际 BV"}</code> 精确读取。主题检索支持 <code>mode</code>（<code>auto/banter/explain</code>，自动区分顺嘴接梗与科普找片）与 <code>wiki_detail</code>（<code>short/full</code> 选梗维基文字长短），命中近期热梗词典或公开梗维基时自动返回 <code>memes</code> / <code>wiki</code> 与 <code>reply_mode</code>，并支持口语同音纠错；精确查询返回已有的完整概述、关键词与分时段摘要。检查 <code>details.status</code> 与 <code>details.verification</code>：没有原始详情就明确不可用，不临时编写。未命中就如实告知，不能声称已经看过视频。原生 <code>dafeiyu_usage</code> 可查看本安装用量。</p>
         <details><summary>其他 MCP 客户端与错误处理</summary><p>请求需携带本人已签发的 <code>X-Dafeiyu-ID</code>。自动领取与私密保存由 DSH 插件完成，单填 URL 不会自动获得身份。不要把 ID、安装密钥或模型 API Key 放入工具参数、公开配置和 URL。检查工具 <code>isError</code> 与命中字段；HTTP 200 不代表查到了内容。</p></details>
       </div>
     </div>
@@ -222,6 +222,6 @@
   </article>
   <p class="friends-note">可先查已有梗概，再按需深入阅读。项目功能与接入方式请参考作者的最新说明。</p>
 </aside>
-<footer class="wrap footer"><p>大肥鱼知识库 · Fat Whale Library<br>免费查询，自愿贡献。<a href="https://github.com/CleverWing/fat-whale-library">插件源码与安装包已公开</a>，知识库由服务端持续维护。<br>形象为社区二创，非 DeepSeek 官方合作或背书；<a href="https://www.bilibili.com/video/BV1zXHe6nESu/">原视频</a> · <a href="https://github.com/Apprentice-Geo/AI-Fanworks/blob/main/ApprenTice/AI-Girls-and-Chibis/README.md">作者授权说明</a> · <a href="assets/THIRD_PARTY_NOTICES.md" download>下载署名记录</a>。<br>说明更新：2026-10-30 · 查库与投稿收件已有实测，审核发布仍按流程等待。</p><a class="back" href="#top">回到海面 ↑</a></footer>
+<footer class="wrap footer"><p>大肥鱼知识库 · Fat Whale Library<br>免费查询，自愿贡献。<a href="https://github.com/CleverWing/fat-whale-library">插件源码与安装包已公开</a>，知识库由服务端持续维护。<br>形象为社区二创，非 DeepSeek 官方合作或背书；<a href="https://www.bilibili.com/video/BV1zXHe6nESu/">原视频</a> · <a href="https://github.com/Apprentice-Geo/AI-Fanworks/blob/main/ApprenTice/AI-Girls-and-Chibis/README.md">作者授权说明</a> · <a href="assets/THIRD_PARTY_NOTICES.md" download>下载署名记录</a>。<br>说明更新：2026-11-29 · 已上线接梗/科普双模式、口语同音纠错、本地热梗词典与公开梗维基双轨联动（含磁盘缓存与长短正文自选）。</p><a class="back" href="#top">回到海面 ↑</a></footer>
 </body>
 </html>
