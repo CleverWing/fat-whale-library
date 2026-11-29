@@ -21,7 +21,7 @@
 
 - **双轨互补（新梗追得快，老梗接得住）**：24 个数据源、9,400+ 条持续更新的 B 站视频与 2,300+ 条本地近期热梗词典，叠加公开梗维基（`cnmeme.wiki`）兜底历史老梗；命中梗维基时同步返回文字说明（`wiki`）与库内相关视频（`items`），对方超时或无词条时自动降级只返回视频。
 - **接梗模式与科普模式自动分流（`mode`）**：支持 `auto`（默认）/ `banter` / `explain`。用户顺嘴抛梗、唱歌、调侃或吐槽时自动返回 `reply_mode: "banter"`，MCP 引导模型自然接下茬、对暗号或抖机灵，**禁止背词典科普**；用户明确问「XX是什么梗 / 啥意思 / 出处」或找视频时切回 `explain`，给出准确释义、真实 BV 链接和来源边界。
-- **口语抽梗、全拼音同音纠错与日常词防误触发**：支持从完整口语句提取核心梗并自动纠正同音/近似音错字（如「非八分钱」→「飞八分钱」、「你已及哭」→「你已急哭」），优先透出经典接梗上下句（`call_response`）；同时对日常高频词设防误触发守卫，正常闲聊不乱发疯。
+- **口语抽梗、全拼音同音纠错与日常词防误触发**：支持从完整口语句提取核心梗并自动纠正同音/近似音错字（如「突然的托螺」→「突然的陀螺」、「你已及哭」→「你已急哭」），优先透出经典接梗上下句（`call_response`）；同时对日常高频词设防误触发守卫，正常闲聊不乱发疯。
 - **梗维基长短自选与磁盘缓存**：检索新增可选参数 `wiki_detail`（`short` 默认短摘要 / `full` 最多 1,000 字正文）；服务端新增持久化磁盘缓存与 30 秒限流冷却保护，热梗零延迟命中。
 
 ### 推荐聊天接梗测试提示词（可选增强）
@@ -87,9 +87,9 @@ python scripts/package_release.py --output-dir release-output
 
 ## 赞助商
 
-[![大肥鱼 TTS 标志](https://tts.livecompanion.duckdns.org/whale-mark.png)](https://tts.livecompanion.duckdns.org/)
+[![大肥鱼 TTS 标志](https://tts.licoai.tech/whale-mark.png)](https://tts.licoai.tech/)
 
-感谢 [**大肥鱼 TTS**](https://tts.livecompanion.duckdns.org/) 赞助本项目。大肥鱼 TTS 为 AI 宠物提供即时、高质量的语音合成服务。
+感谢 [**大肥鱼 TTS**](https://tts.licoai.tech/) 赞助本项目。大肥鱼 TTS 为 AI 宠物提供即时、高质量的语音合成服务。
 
 ## 友情链接
 
