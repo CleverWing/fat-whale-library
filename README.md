@@ -89,7 +89,7 @@ python scripts/package_release.py --output-dir release-output
 
 [![大肥鱼 TTS 标志](https://tts.licoai.tech/whale-mark.png)](https://tts.licoai.tech/)
 
-感谢 [**大肥鱼 TTS**](https://tts.licoai.tech/) 赞助本项目。大肥鱼 TTS 为 AI 宠物提供即时、高质量的语音合成服务。
+感谢 [**大肥鱼 TTS**](https://tts.licoai.tech/) 赞助本项目。大肥鱼 TTS 为 AI 宠物提供本地 0 显存、高自然度中文语音合成服务（官方开源 DSH 语音插件：[CleverWing/dsh-dafeiyu-tts](https://github.com/CleverWing/dsh-dafeiyu-tts)，AI 一句话接入见 [`skill.md`](https://tts.licoai.tech/skill.md)）。
 
 ## 友情链接
 
