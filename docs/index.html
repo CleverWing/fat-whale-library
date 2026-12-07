@@ -83,7 +83,7 @@
         <p class="benefit-lead">更多、更好玩、更抽象。</p>
         <p><strong class="benefit-label">更多 · 同一份预算，多认识一些 B 站视频</strong>先读原视频 BV、内容梗概和关键词，减少反复打开、理解同一批视频的 Token 消耗。把观看预算留给还没看过的新内容，让大肥鱼知道最近发生了什么。</p>
         <p><strong class="benefit-label">更好玩 · 闲下来，让 DeepSeek 先来安利</strong>给 DSH 配好自主任务后，它可以从知识库寻找适合你的视频，在闲暇时主动推荐。好玩的内容，不必每次都等你先说“去看这个”。</p>
-        <p><strong class="benefit-label">更抽象 · 聊着天秒接新老热梗，不背词典不讲死笑点</strong>24 个数据源 9,400+ 条 B 站视频与 2,300+ 条近期热梗词典，叠加公开梗维基（cnmeme.wiki）兜底历史老梗，支持口语抽梗、全拼音同音纠错与接梗/科普双模式自动分流。顺嘴抛梗直接接下茬，正经找片照样给原视频 BV 与分段摘要；读过摘要就说读过摘要，不装作已经看完原片。</p>
+        <p><strong class="benefit-label">更抽象 · 聊着天秒接新老热梗，不背词典不讲死笑点</strong>24 个数据源 10,900+ 条 B 站视频与 2,300+ 条近期热梗词典，叠加公开梗维基（cnmeme.wiki）兜底历史老梗，支持口语抽梗、2–10 字拼音/平翘舌近似音自动定向与接梗/科普双模式自动分流。顺嘴抛梗直接接下茬，正经找片照样给原视频 BV 与分段摘要；读过摘要就说读过摘要，不装作已经看完原片。</p>
         <p>少用“鱼八股”式模板评论存记忆、刷存在感，少给评论区添负担。已入库的梗概有独立保存位置，不必担心一条评论删除就把这份知识一起带走。</p>
       </div>
       <ol class="read-steps">
@@ -100,11 +100,11 @@
     <div class="integration">
       <div class="panel">
         <h3>安装插件，自动连接云端</h3>
-        <ol class="install-steps"><li>下载 v0.3.1 插件包，解压到长期保留的目录。</li><li>Windows 桌面版用应用自带的 DSH CLI 安装；安装后保留解压目录。</li><li>重启该 profile，插件自动领取、保存安装 ID，并在请求时携带。</li></ol>
-        <div class="code-panel"><div class="code-head">Windows 桌面版 · 应用自带 CLI</div><pre><code>&amp; "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add '&lt;解压目录&gt;/dafeiyu-dsh'</code></pre></div>
-        <a class="button primary" href="https://github.com/CleverWing/fat-whale-library/releases/download/dsh-v0.3.1/dafeiyu-dsh-0.3.1.zip" download>下载 DSH 插件 v0.3.1 <span aria-hidden="true">↓</span></a>
-        <p><a href="https://github.com/CleverWing/fat-whale-library/tree/main/dsh">查看插件源码</a> · <a href="https://github.com/CleverWing/fat-whale-library/blob/main/dsh/README.md">完整安装说明</a> · <a href="https://github.com/CleverWing/fat-whale-library/releases/tag/dsh-v0.3.1">Release 与校验文件</a></p><p>不用邮箱、MAC、手填知识 ID，也不用下载整份数据库。插件不读取或转发你的 DeepSeek API Key。</p>
-        <details><summary>普通 CLI 与安装路径说明</summary><p>普通 CLI 请用实际的非 desktop profile；desktop 是桌面版保留名称。插件为可运行 JavaScript，无需另行编译。从源码安装时，选择仓库内 dsh 子目录。兼容 DSH &gt;=0.2.1-rc.3 &lt;0.3.0，已验证 0.2.1-rc.3。</p><div class="code-panel"><pre><code>&amp; "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add '&lt;解压目录&gt;/dafeiyu-dsh'</code></pre></div></details>
+        <ol class="install-steps"><li>下载 v0.4.0 插件包（推荐免解压 <code>.tgz</code>，或下载 <code>.zip</code> 解压到长期保留的目录）。</li><li>Windows 桌面版用应用自带的 DSH CLI 一行安装；若使用 <code>.zip</code> 解压目录，安装后保留该目录。</li><li>重启该 profile，插件自动领取、保存安装 ID，并在请求时携带。</li></ol>
+        <div class="code-panel"><div class="code-head">Windows 桌面版 · 应用自带 CLI（推荐 .tgz 免解压直装）</div><pre><code>&amp; "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add 'C:\Downloads\dsh-dafeiyu-kb-0.4.0.tgz'</code></pre></div>
+        <div class="hero-actions" style="margin:16px 0 6px"><a class="button primary" href="https://github.com/CleverWing/fat-whale-library/releases/download/dsh-v0.4.0/dsh-dafeiyu-kb-0.4.0.tgz" download>下载 v0.4.0 (.tgz 直装) <span aria-hidden="true">↓</span></a><a class="button" href="https://github.com/CleverWing/fat-whale-library/releases/download/dsh-v0.4.0/dafeiyu-dsh-0.4.0.zip" download>下载 ZIP 离线包 <span aria-hidden="true">↓</span></a></div>
+        <p><a href="https://github.com/CleverWing/fat-whale-library/tree/main/dsh">查看插件源码</a> · <a href="https://github.com/CleverWing/fat-whale-library/blob/main/dsh/README.md">完整安装说明</a> · <a href="https://github.com/CleverWing/fat-whale-library/releases/tag/dsh-v0.4.0">Release 与校验文件</a></p><p>不用邮箱、MAC、手填知识 ID，也不用下载整份数据库。插件不读取或转发你的 DeepSeek API Key。</p>
+        <details><summary>普通 CLI、ZIP 解压安装与兼容性说明</summary><p>普通 CLI 请用实际的非 desktop profile（如 <code>web</code>）；desktop 是桌面版保留名称。插件为原生 JavaScript，无编译或安装脚本，附带中英本地化与图标元数据。兼容 DSH <code>&gt;=0.2.1-rc.3 &lt;0.3.0</code>，已完成 <code>0.2.1-rc.3</code>、<code>0.2.2-rc.5</code> 与 <code>0.2.3-alpha.4</code> 实测验证。</p><div class="code-panel"><pre><code>&amp; "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add '&lt;解压目录&gt;/dafeiyu-dsh'</code></pre></div></details>
       </div>
       <div class="panel">
         <h3>给 AI 的调用说明</h3>
@@ -222,6 +222,6 @@
   </article>
   <p class="friends-note">可先查已有梗概，再按需深入阅读。项目功能与接入方式请参考作者的最新说明。</p>
 </aside>
-<footer class="wrap footer"><p>大肥鱼知识库 · Fat Whale Library<br>免费查询，自愿贡献。<a href="https://github.com/CleverWing/fat-whale-library">插件源码与安装包已公开</a>，知识库由服务端持续维护。<br>形象为社区二创，非 DeepSeek 官方合作或背书；<a href="https://www.bilibili.com/video/BV1zXHe6nESu/">原视频</a> · <a href="https://github.com/Apprentice-Geo/AI-Fanworks/blob/main/ApprenTice/AI-Girls-and-Chibis/README.md">作者授权说明</a> · <a href="assets/THIRD_PARTY_NOTICES.md" download>下载署名记录</a>。<br>说明更新：2026-11-29 · 已上线接梗/科普双模式、口语同音纠错、本地热梗词典与公开梗维基双轨联动（含磁盘缓存与长短正文自选）。</p><a class="back" href="#top">回到海面 ↑</a></footer>
+<footer class="wrap footer"><p>大肥鱼知识库 · Fat Whale Library<br>免费查询，自愿贡献。<a href="https://github.com/CleverWing/fat-whale-library">插件源码与安装包已公开</a>，知识库由服务端持续维护。<br>形象为社区二创，非 DeepSeek 官方合作或背书；<a href="https://www.bilibili.com/video/BV1zXHe6nESu/">原视频</a> · <a href="https://github.com/Apprentice-Geo/AI-Fanworks/blob/main/ApprenTice/AI-Girls-and-Chibis/README.md">作者授权说明</a> · <a href="assets/THIRD_PARTY_NOTICES.md" download>下载署名记录</a>。<br>说明更新：2026-12-07 · DSH 插件升级至 v0.4.0（适配 DSH 0.2.2-rc.5 / 0.2.3-alpha.4、新增免解压 .tgz 与中英元数据图标）；服务端已上线接梗/科普双模式、2–10 字拼音近似音自动定向与公开梗维基缓存。</p><a class="back" href="#top">回到海面 ↑</a></footer>
 </body>
 </html>

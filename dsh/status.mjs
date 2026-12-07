@@ -7,21 +7,36 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DEFAULT_SERVICE_URL, installationStatus, recordKeyFor, serviceAddress } from './identity.mjs';
 
+async function loadParserFrom(entry) {
+  try {
+    const parser = (await import(pathToFileURL(entry).href)).parseCredentialsDocument;
+    return typeof parser === 'function' ? parser : null;
+  } catch { return null; }
+}
+
 async function officialParser() {
-  try { return (await import('@deepseek-ai/dsh-credentials-local')).parseCredentialsDocument; }
-  catch {
-    // Official Desktop CLI supplies this executable to pnpm and its node.cmd
-    // launcher. A local linked checkout does not have its own node_modules.
-    // Reuse the parser shipped with that host; never copy or reimplement YAML.
-    const executable = process.env.DSH_DESKTOP_NODE_EXECUTABLE;
-    if (!executable) throw new Error('official_credential_parser_unavailable');
-    const entry = join(dirname(executable), 'resources', 'app.asar', 'dsh', 'node_modules', '@deepseek-ai', 'dsh-credentials-local', 'lib', 'index.js');
-    try {
-      const parser = (await import(pathToFileURL(entry).href)).parseCredentialsDocument;
-      if (typeof parser !== 'function') throw new Error();
-      return parser;
-    } catch { throw new Error('official_credential_parser_unavailable'); }
+  try {
+    const parser = (await import('@deepseek-ai/dsh-credentials-local')).parseCredentialsDocument;
+    if (typeof parser === 'function') return parser;
+  } catch { /* fall through to bundled Desktop runtime */ }
+  // Official Desktop CLI supplies this executable to pnpm and its launcher.
+  // A local linked checkout or peer-only install may not carry its own copy.
+  // Reuse the parser shipped with that host; never copy or reimplement YAML.
+  const executable = process.env.DSH_DESKTOP_NODE_EXECUTABLE;
+  if (executable) {
+    const exeDir = dirname(executable);
+    const candidates = [
+      // Windows Desktop layout: <install>/DeepSeek Harness.exe -> resources/app.asar/dsh/node_modules/...
+      join(exeDir, 'resources', 'app.asar', 'dsh', 'node_modules', '@deepseek-ai', 'dsh-credentials-local', 'lib', 'index.js'),
+      // macOS Desktop layout: <app>/Contents/MacOS/DeepSeek Harness -> ../Resources/app.asar/dsh/node_modules/...
+      join(exeDir, '..', 'Resources', 'app.asar', 'dsh', 'node_modules', '@deepseek-ai', 'dsh-credentials-local', 'lib', 'index.js'),
+    ];
+    for (const entry of candidates) {
+      const parser = await loadParserFrom(entry);
+      if (parser) return parser;
+    }
   }
+  throw new Error('official_credential_parser_unavailable');
 }
 
 async function main() {

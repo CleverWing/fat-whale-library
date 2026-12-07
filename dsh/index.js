@@ -173,6 +173,7 @@ export async function apply(ctx, config) {
   if (controller.signal.aborted) throw failure('disposed');
   ctx.effect(() => ctx.tools.register({
     name: 'dafeiyu_usage',
+    timeoutMs: config.enrollmentTimeoutMs,
     isConcurrencySafe: () => true,
     description: '查看本安装的大肥鱼知识库请求频率与提醒。仅返回本人统计和ID尾号；HTTP成功数不代表视频命中，多来源不是滥用判定。',
     parameters: { type: 'object', properties: {}, additionalProperties: false },
